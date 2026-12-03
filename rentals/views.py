@@ -2,6 +2,7 @@ from decimal import Decimal
 
 from django.shortcuts import render, get_object_or_404 # this ensures that a landlord can only add houses to their own properties.
 
+
 # Create your views here.
 
 from django.shortcuts import render, redirect
