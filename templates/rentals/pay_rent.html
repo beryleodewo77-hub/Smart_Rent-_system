@@ -1,0 +1,105 @@
+
+{% extends 'rentals/base.html' %}
+
+{% block title %}Pay Rent | Smart Rent{% endblock %}
+
+{% block content %}
+
+<div class="payment-page">
+
+    <div class="payment-header">
+        <span class="payment-label">SMART RENT PAYMENTS</span>
+        <h1>Pay Your Rent</h1>
+        <p>Complete your rent payment using M-Pesa.</p>
+    </div>
+
+    <div class="payment-layout">
+
+        <!-- Invoice Summary -->
+        <div class="payment-summary">
+
+            <div class="payment-summary-header">
+                <div class="payment-summary-icon">▤</div>
+                <div>
+                    <h3>Invoice Summary</h3>
+                    <p>Your rent payment details</p>
+                </div>
+            </div>
+
+            <div class="payment-summary-body">
+
+                <div class="payment-detail">
+                    <span>Billing Month</span>
+                    <strong>{{ invoice.billing_month|date:"F Y" }}</strong>
+                </div>
+
+                <div class="payment-detail">
+                    <span>Due Date</span>
+                    <strong>{{ invoice.due_date|date:"d M Y" }}</strong>
+                </div>
+
+                <div class="payment-detail">
+                    <span>Total Rent</span>
+                    <strong>KSh {{ invoice.amount|floatformat:2 }}</strong>
+                </div>
+
+                <div class="payment-detail">
+                    <span>Amount Already Paid</span>
+                    <strong class="payment-green">
+                        KSh {{ invoice.paid_amount|floatformat:2 }}
+                    </strong>
+                </div>
+
+                <div class="payment-balance">
+                    <span>Outstanding Balance</span>
+                    <h2>KSh {{ invoice.balance|floatformat:2 }}</h2>
+                </div>
+
+            </div>
+
+            <div class="payment-security-note">
+                <span>✓</span>
+                <p>Your payment information will be processed securely.</p>
+            </div>
+
+        </div>
+
+        <!-- Payment Form -->
+        <div class="payment-form-card">
+
+            <div class="payment-form-heading">
+                <span class="mpesa-icon">M</span>
+                <div>
+                    <h3>M-Pesa Payment</h3>
+                    <p>Enter your registered M-Pesa phone number.</p>
+                </div>
+            </div>
+
+            <div class="payment-instructions">
+                <h4>How it works</h4>
+                <p>1. Enter your M-Pesa phone number.</p>
+                <p>2. Continue to submit your payment details.</p>
+                <p>3. Follow the payment instructions displayed by the system.</p>
+            </div>
+
+            <form method="POST" class="modern-payment-form">
+                {% csrf_token %}
+
+                {{ form.as_p }}
+
+                <button type="submit" class="payment-submit-btn">
+                    Continue <span>→</span>
+                </button>
+            </form>
+
+            <a href="{% url 'dashboard' %}" class="payment-back-link">
+                ← Back to Dashboard
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

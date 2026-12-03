@@ -1,0 +1,198 @@
+
+{% extends 'rentals/base.html' %}
+
+{% block title %}Landlord Dashboard{% endblock %}
+
+{% block content %}
+
+<div class="landlord-layout">
+
+    <!-- Sidebar -->
+    <aside class="dashboard-sidebar">
+
+        <div class="sidebar-brand">
+            <h2>Smart<span>Rent</span></h2>
+            <p>PROPERTY MANAGEMENT</p>
+        </div>
+
+        <nav class="sidebar-menu">
+
+            <a href="{% url 'dashboard' %}" class="active">
+                <span>▦</span> Dashboard
+            </a>
+
+            <a href="{% url 'property_list' %}">
+                <span>⌂</span> Properties
+            </a>
+
+            <a href="{% url 'tenant_list' %}">
+                <span>♙</span> Tenants
+            </a>
+
+            <a href="{% url 'invoice_list' %}">
+                <span>▤</span> Invoices
+            </a>
+
+            <a href="{% url 'payment_history' %}">
+                <span>↗</span> Payments
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+            <p>Smart Rent Management</p>
+            <small>Manage your properties easily.</small>
+        </div>
+
+    </aside>
+
+
+    <!-- Main dashboard -->
+    <section class="dashboard-main">
+
+        <div class="dashboard-topbar">
+            <div>
+                <h2>Dashboard Overview</h2>
+                <p>Welcome back, {{ request.user.username }}!</p>
+            </div>
+
+            <div class="profile-info">
+                <div class="profile-avatar">
+                    {{ request.user.username|first|upper }}
+                </div>
+
+                <div>
+                    <strong>{{ request.user.username }}</strong>
+                    <small>Landlord</small>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- Financial cards -->
+        <div class="dashboard-heading">
+            <h3>Financial Overview</h3>
+            <p>Here's how your rental business is performing.</p>
+        </div>
+
+        <div class="dashboard-cards">
+
+            <div class="card finance-card">
+                <div class="finance-icon collected-icon">KSh</div>
+                <p>Total Rent Collected</p>
+                <h2>KSh {{ total_collected|floatformat:2 }}</h2>
+            </div>
+
+            <div class="card finance-card">
+                <div class="finance-icon outstanding-icon">!</div>
+                <p>Outstanding Rent</p>
+                <h2>KSh {{ total_outstanding|floatformat:2 }}</h2>
+            </div>
+
+            <div class="card finance-card">
+                <div class="finance-icon paid-icon">✓</div>
+                <p>Paid Invoices</p>
+                <h2>{{ paid_invoices }}</h2>
+            </div>
+
+            <div class="card finance-card">
+                <div class="finance-icon unpaid-icon">◷</div>
+                <p>Unpaid Invoices</p>
+                <h2>{{ unpaid_invoices }}</h2>
+            </div>
+
+        </div>
+
+
+        <!-- Partially paid -->
+        <div class="partial-payment-card">
+            <div>
+                <h3>Partially Paid Invoices</h3>
+                <p>Invoices with payments still outstanding.</p>
+            </div>
+
+            <h2>{{ partially_paid_invoices }}</h2>
+        </div>
+<div class="chart-card">
+    <div class="chart-heading">
+        <div>
+            <h3>Rent Performance</h3>
+            <p>Collected rent compared to outstanding rent</p>
+        </div>
+    </div>
+
+    <div class="chart-container">
+        <canvas id="rentChart"></canvas>
+    </div>
+</div>
+
+
+        <!-- Quick actions -->
+        <div class="quick-actions">
+            <h3>Quick Actions</h3>
+
+            <div class="action-grid">
+
+                <a href="{% url 'add_property' %}" class="action-card">
+                    <span>＋</span>
+                    <strong>Add Property</strong>
+                    <small>Register a new property</small>
+                </a>
+
+                <a href="{% url 'add_tenant' %}" class="action-card">
+                    <span>♙</span>
+                    <strong>Add Tenant</strong>
+                    <small>Register a new tenant</small>
+                </a>
+
+                <a href="{% url 'create_invoice' %}" class="action-card">
+                    <span>▤</span>
+                    <strong>Create Invoice</strong>
+                    <small>Generate monthly rent invoice</small>
+                </a>
+
+                <a href="{% url 'payment_history' %}" class="action-card">
+                    <span>↗</span>
+                    <strong>View Payments</strong>
+                    <small>Check payment records</small>
+                </a>
+
+            </div>
+        </div>
+
+    </section>
+
+</div>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+    const chartCanvas = document.getElementById('rentChart');
+
+    new Chart(chartCanvas, {
+        type: 'doughnut',
+        data: {
+            labels: ['Rent Collected', 'Outstanding Rent'],
+            datasets: [{
+                data: [
+                    Number('{{ total_collected }}') || 0,
+                    Number('{{ total_outstanding }}') || 0
+                ],
+                backgroundColor: ['#14b8a6', '#f59e0b'],
+                borderWidth: 0,
+                hoverOffset: 8
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            cutout: '72%',
+            plugins: {
+                legend: {
+                    position: 'bottom'
+                }
+            }
+        }
+    });
+</script>
+
+{% endblock %}

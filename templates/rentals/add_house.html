@@ -1,0 +1,42 @@
+```html
+{% extends 'rentals/base.html' %}
+
+{% block title %}Add House | Smart Rent{% endblock %}
+
+{% block content %}
+<div class="form-page">
+    <div class="form-card">
+        <div class="form-header">
+            <div class="form-icon">⌂</div>
+            <h2>Add a House</h2>
+            <p>Add a new house to your property.</p>
+        </div>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            {% for field in form %}
+                <div class="form-group">
+                    <label for="{{ field.id_for_label }}">
+                        {{ field.label }}
+                    </label>
+                    {{ field }}
+
+                    {% if field.errors %}
+                        <div class="field-error">{{ field.errors }}</div>
+                    {% endif %}
+                </div>
+            {% endfor %}
+
+            <button type="submit" class="submit-btn">
+                Add House
+            </button>
+        </form>
+
+        <a href="{% url 'property_list' %}" class="back-link">
+            ← Back to Properties
+        </a>
+    </div>
+</div>
+{% endblock %}
+```

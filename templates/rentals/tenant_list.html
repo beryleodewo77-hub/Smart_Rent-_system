@@ -1,0 +1,73 @@
+
+{% extends 'rentals/base.html' %}
+
+{% block title %}Tenants | Smart Rent{% endblock %}
+
+{% block content %}
+<div class="listing-page">
+
+    <div class="listing-header">
+        <div>
+            <h2>Tenant Management</h2>
+            <p>View and manage your registered tenants.</p>
+        </div>
+
+        <a href="{% url 'add_tenant' %}" class="listing-add-btn">
+            + Add Tenant
+        </a>
+    </div>
+
+    <div class="table-card">
+        <div class="table-card-header">
+            <h3>Registered Tenants</h3>
+            <p>Your current tenant records</p>
+        </div>
+
+        <div class="table-responsive">
+            <table class="modern-table">
+                <thead>
+                    <tr>
+                        <th>Tenant</th>
+                        <th>Email</th>
+                        <th>Phone Number</th>
+                        <th>Property</th>
+                        <th>House</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for tenant in tenants %}
+                    <tr>
+                        <td>
+                            <div class="tenant-profile">
+                                <div class="tenant-avatar">
+                                    {{ tenant.user.username|first|upper }}
+                                </div>
+                                <strong>{{ tenant.user.username }}</strong>
+                            </div>
+                        </td>
+
+                        <td>{{ tenant.user.email|default:"Not provided" }}</td>
+                        <td>{{ tenant.phone_number }}</td>
+                        <td>{{ tenant.house.property.name }}</td>
+                        <td>
+                            <span class="house-number-badge">
+                                {{ tenant.house.house_number }}
+                            </span>
+                        </td>
+                    </tr>
+
+                    {% empty %}
+                    <tr>
+                        <td colspan="5" class="empty-table">
+                            No tenants have been registered yet.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>
+{% endblock %}

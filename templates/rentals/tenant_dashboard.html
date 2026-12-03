@@ -1,0 +1,167 @@
+
+{% extends 'rentals/base.html' %}
+
+{% block title %}My Dashboard | Smart Rent{% endblock %}
+
+{% block content %}
+
+<div class="tenant-dashboard">
+
+    <!-- Welcome Header -->
+    <div class="tenant-welcome">
+        <div>
+            <span class="tenant-welcome-label">TENANT PORTAL</span>
+            <h1>Welcome, {{ user.get_full_name|default:user.username }}!</h1>
+            <p>Here's an overview of your home and rent payments.</p>
+        </div>
+
+        <div class="tenant-welcome-icon">
+            <i>⌂</i>
+        </div>
+    </div>
+
+    <!-- House Information -->
+    <div class="tenant-section-heading">
+        <div>
+            <h2>My Residence</h2>
+            <p>Your current property information</p>
+        </div>
+    </div>
+
+    <div class="tenant-house-card">
+        <div class="tenant-house-icon">⌂</div>
+
+        <div class="tenant-house-details">
+            <span>PROPERTY NAME</span>
+            <h3>{{ tenant.house.property.name }}</h3>
+            <p>House {{ tenant.house.house_number }}</p>
+        </div>
+
+        <div class="tenant-house-rent">
+            <span>MONTHLY RENT</span>
+            <h2>KSh {{ tenant.house.monthly_rent|floatformat:2 }}</h2>
+        </div>
+    </div>
+
+    <!-- Rent Overview -->
+    <div class="tenant-section-heading">
+        <div>
+            <h2>Rent Overview</h2>
+            <p>A summary of your rent invoices</p>
+        </div>
+    </div>
+
+    <div class="tenant-overview-grid">
+
+        <div class="tenant-stat-card">
+            <div class="tenant-stat-icon rent-icon">KSh</div>
+            <span>Monthly Rent</span>
+            <h2>KSh {{ tenant.house.monthly_rent|floatformat:2 }}</h2>
+        </div>
+
+        <div class="tenant-stat-card">
+            <div class="tenant-stat-icon invoice-icon">▤</div>
+            <span>Total Invoices</span>
+            <h2>{{ invoices|length }}</h2>
+        </div>
+
+        <div class="tenant-stat-card">
+            <div class="tenant-stat-icon history-icon">↗</div>
+            <span>Payment Records</span>
+            <h2><a href="{% url 'payment_history' %}">View History</a></h2>
+        </div>
+
+    </div>
+
+    <!-- Invoices -->
+    <div class="tenant-section-heading tenant-invoice-heading">
+        <div>
+            <h2>My Rent Invoices</h2>
+            <p>Track your rent payments and outstanding balances</p>
+        </div>
+    </div>
+
+    <div class="tenant-invoice-list">
+
+        {% for invoice in invoices %}
+
+        <div class="tenant-invoice-card">
+
+            <div class="tenant-invoice-top">
+                <div>
+                    <span class="tenant-invoice-label">RENT INVOICE</span>
+                    <h3>{{ invoice.billing_month|date:"F Y" }}</h3>
+                </div>
+
+                <span class="tenant-invoice-status
+                    {% if invoice.status == 'Paid' %}paid
+                    {% elif invoice.status == 'Partially Paid' %}partial
+                    {% else %}unpaid{% endif %}">
+                    {{ invoice.status }}
+                </span>
+            </div>
+
+            <div class="tenant-invoice-details">
+
+                <div>
+                    <span>Due Date</span>
+                    <strong>{{ invoice.due_date|date:"d M Y" }}</strong>
+                </div>
+
+                <div>
+                    <span>Total Rent</span>
+                    <strong>KSh {{ invoice.amount|floatformat:2 }}</strong>
+                </div>
+
+                <div>
+                    <span>Amount Paid</span>
+                    <strong class="tenant-paid-amount">
+                        KSh {{ invoice.paid_amount|floatformat:2 }}
+                    </strong>
+                </div>
+
+                <div>
+                    <span>Outstanding Balance</span>
+                    <strong class="tenant-balance">
+                        KSh {{ invoice.balance|floatformat:2 }}
+                    </strong>
+                </div>
+
+            </div>
+
+            <div class="tenant-invoice-footer">
+
+                {% if invoice.balance > 0 %}
+                    <span class="tenant-payment-note">
+                        Payment is still required
+                    </span>
+
+                    <a href="{% url 'pay_rent' invoice.id %}"
+                       class="tenant-pay-button">
+                        Pay Rent <span>→</span>
+                    </a>
+                {% else %}
+                    <span class="tenant-payment-complete">
+                        ✓ This invoice is fully paid
+                    </span>
+                {% endif %}
+
+            </div>
+
+        </div>
+
+        {% empty %}
+
+        <div class="tenant-empty-state">
+            <div class="tenant-empty-icon">▤</div>
+            <h3>No invoices yet</h3>
+            <p>Your rent invoices will appear here once they are created by your property manager.</p>
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}

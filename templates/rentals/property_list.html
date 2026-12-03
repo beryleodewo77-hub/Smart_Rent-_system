@@ -1,0 +1,94 @@
+
+{% extends 'rentals/base.html' %}
+
+{% block title %}Properties | Smart Rent{% endblock %}
+
+{% block content %}
+<div class="listing-page">
+
+    <div class="listing-header">
+        <div>
+            <h2>My Properties</h2>
+            <p>Manage your rental properties and houses.</p>
+        </div>
+
+        <a href="{% url 'add_property' %}" class="listing-add-btn">
+            + Add Property
+        </a>
+    </div>
+
+    <div class="property-grid">
+        {% for property in properties %}
+            <div class="property-card">
+
+                <div class="property-card-header">
+                    <div class="property-icon">⌂</div>
+                    <span class="property-label">PROPERTY</span>
+                </div>
+
+                <h3>{{ property.name }}</h3>
+
+                <p class="property-address">
+                    📍 {{ property.address }}
+                </p>
+
+                <p class="property-description">
+                    {{ property.description|default:"No description provided" }}
+                </p>
+
+                <div class="property-divider"></div>
+
+                <div class="house-section">
+                    <div class="house-heading">
+                        <h4>Houses</h4>
+                        <span>{{ property.houses.count }} houses</span>
+                    </div>
+
+                    {% for house in property.houses.all %}
+                        <div class="house-item">
+                            <div>
+                                <strong>{{ house.house_number }}</strong>
+                                <small>
+                                    KSh {{ house.monthly_rent|floatformat:2 }} / month
+                                </small>
+                            </div>
+
+                            {% if house.status == 'OCCUPIED' %}
+                                <span class="status-badge occupied">
+                                    Occupied
+                                </span>
+                            {% else %}
+                                <span class="status-badge vacant">
+                                    Vacant
+                                </span>
+                            {% endif %}
+                        </div>
+
+                    {% empty %}
+                        <p class="empty-houses">
+                            No houses have been added to this property yet.
+                        </p>
+                    {% endfor %}
+                </div>
+
+                <a href="{% url 'add_house' property.id %}" class="add-house-btn">
+                    + Add House
+                </a>
+
+            </div>
+
+        {% empty %}
+            <div class="empty-properties">
+                <div>⌂</div>
+                <h3>No properties yet</h3>
+                <p>Start by adding your first rental property.</p>
+
+                <a href="{% url 'add_property' %}" class="listing-add-btn">
+                    Add Your First Property
+                </a>
+            </div>
+        {% endfor %}
+    </div>
+
+</div>
+{% endblock %}

@@ -1,0 +1,85 @@
+
+{% extends 'rentals/base.html' %}
+
+{% block title %}Invoices | Smart Rent{% endblock %}
+
+{% block content %}
+<div class="listing-page">
+
+    <div class="listing-header">
+        <div>
+            <h2>Rent Invoices</h2>
+            <p>Manage and track tenant rent invoices.</p>
+        </div>
+
+        <a href="{% url 'create_invoice' %}" class="listing-add-btn">
+            + Create Invoice
+        </a>
+    </div>
+
+    <div class="table-card">
+        <div class="table-card-header">
+            <h3>All Invoices</h3>
+            <p>Overview of generated rent invoices.</p>
+        </div>
+
+        <div class="table-responsive">
+            <table class="modern-table">
+                <thead>
+                    <tr>
+                        <th>Tenant</th>
+                        <th>Billing Month</th>
+                        <th>Due Date</th>
+                        <th>Amount</th>
+                        <th>Paid</th>
+                        <th>Balance</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for invoice in invoices %}
+                    <tr>
+                        <td>
+                            <strong>{{ invoice.tenant.user.username }}</strong>
+                        </td>
+
+                        <td>{{ invoice.billing_month|date:"F Y" }}</td>
+
+                        <td>{{ invoice.due_date|date:"d M Y" }}</td>
+
+                        <td>KSh {{ invoice.amount|floatformat:2 }}</td>
+
+                        <td>KSh {{ invoice.paid_amount|floatformat:2 }}</td>
+
+                        <td>
+                            <strong>
+                                KSh {{ invoice.balance|floatformat:2 }}
+                            </strong>
+                        </td>
+
+                        <td>
+                            {% if invoice.status == 'Paid' %}
+                                <span class="invoice-status paid">Paid</span>
+                            {% elif invoice.status == 'Partially Paid' %}
+                                <span class="invoice-status partial">Partially Paid</span>
+                            {% else %}
+                                <span class="invoice-status unpaid">Unpaid</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+
+                    {% empty %}
+                    <tr>
+                        <td colspan="7" class="empty-table">
+                            No invoices have been created yet.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>
+{% endblock %}

@@ -1,0 +1,158 @@
+
+{% extends 'rentals/base.html' %}
+
+{% block title %}Smart Rent | Property Management Made Simple{% endblock %}
+
+{% block content %}
+
+<section class="landing-hero">
+
+    <div class="landing-copy">
+        <div class="landing-label">
+            <span class="landing-dot"></span>
+            SMART RENT MANAGEMENT
+        </div>
+
+        <h1>
+            Property Management
+            <span>Simplified.</span>
+        </h1>
+
+        <p>
+            Manage rental properties, keep track of tenants,
+            monitor rent payments and access important records
+            through one convenient platform.
+        </p>
+
+        <div class="landing-actions">
+            <a href="{% url 'register' %}" class="landing-primary">
+                Get Started →
+            </a>
+
+            <a href="{% url 'login' %}" class="landing-secondary">
+                Login
+            </a>
+        </div>
+    </div>
+
+    <div class="landing-visual">
+
+        <div class="property-window">
+            <div class="property-window-top">
+                <div class="window-dots">
+                    <span></span><span></span><span></span>
+                </div>
+                <span>SMART RENT</span>
+            </div>
+
+            <div class="property-image">
+                <div class="building">
+                    <div class="building-roof"></div>
+                    <div class="building-body">
+                        <div class="building-windows">
+                            <span></span><span></span>
+                            <span></span><span></span>
+                        </div>
+                        <div class="building-door"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="property-details">
+                <div>
+                    <h3>Everything in one place.</h3>
+                </div>
+                <span class="property-icon">⌂</span>
+            </div>
+
+            <div class="property-divider"></div>
+
+            <div class="property-benefits">
+                <div><span>✓</span> Tenant records</div>
+                <div><span>✓</span> Rent tracking</div>
+                <div><span>✓</span> Payment history</div>
+            </div>
+        </div>
+    </div>
+
+</section>
+
+<section class="landing-intro">
+    <span class="section-eyebrow">WHAT SMART RENT OFFERS</span>
+    <h2>Everything you need to manage rentals.</h2>
+    <p>
+        A centralized platform designed to make rental management
+        more organized, transparent and convenient.
+    </p>
+</section>
+
+<section class="landing-features">
+
+    <article class="landing-feature">
+        <div class="feature-icon landlord-icon">⌂</div>
+        <h3>Property Management</h3>
+        <p>
+            Add properties and houses, manage occupancy
+            and keep your property information organized.
+        </p>
+    </article>
+
+    <article class="landing-feature">
+        <div class="feature-icon tenant-icon">♙</div>
+        <h3>Tenant Management</h3>
+        <p>
+            Maintain tenant records, manage house allocations
+            and provide tenants with access to their accounts.
+        </p>
+    </article>
+
+    <article class="landing-feature">
+        <div class="feature-icon payment-icon">↗</div>
+        <h3>Rent & Payment Tracking</h3>
+        <p>
+            Generate monthly rent invoices, monitor balances
+            and maintain accessible payment records.
+        </p>
+    </article>
+
+</section>
+
+<section class="landing-process">
+    <div class="process-copy">
+        <span class="section-eyebrow">SIMPLE AND CONVENIENT</span>
+        <h2>Less paperwork.<br><span>More clarity.</span></h2>
+        <p>
+            Smart Rent brings landlords and tenants together
+            through a central platform where important rental
+            information can be accessed and managed easily.
+        </p>
+    </div>
+
+    <div class="process-list">
+        <div class="process-item">
+            <span>01</span>
+            <div>
+                <h3>Create an account</h3>
+                <p>Register as a landlord or tenant.</p>
+            </div>
+        </div>
+
+        <div class="process-item">
+            <span>02</span>
+            <div>
+                <h3>Access your dashboard</h3>
+                <p>View information and tools based on your role.</p>
+            </div>
+        </div>
+
+        <div class="process-item">
+            <span>03</span>
+            <div>
+                <h3>Manage rental activities</h3>
+                <p>Keep track of properties, invoices and payments.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

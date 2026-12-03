@@ -1,0 +1,46 @@
+
+{% extends 'rentals/base.html' %}
+
+{% block title %}Create Invoice | Smart Rent{% endblock %}
+
+{% block content %}
+<div class="form-page">
+    <div class="form-card">
+        <div class="form-header">
+            <div class="form-icon">▤</div>
+            <h2>Create Rent Invoice</h2>
+            <p>Generate a rent invoice for a registered tenant.</p>
+        </div>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            {% for field in form %}
+                <div class="form-group">
+                    <label for="{{ field.id_for_label }}">
+                        {{ field.label }}
+                    </label>
+
+                    {{ field }}
+
+                    {% if field.help_text %}
+                        <small class="help-text">{{ field.help_text }}</small>
+                    {% endif %}
+
+                    {% if field.errors %}
+                        <div class="field-error">{{ field.errors }}</div>
+                    {% endif %}
+                </div>
+            {% endfor %}
+
+            <button type="submit" class="submit-btn">
+                Create Invoice
+            </button>
+        </form>
+
+        <a href="{% url 'invoice_list' %}" class="back-link">
+            ← Back to Invoices
+        </a>
+    </div>
+</div>
+{% endblock %}
